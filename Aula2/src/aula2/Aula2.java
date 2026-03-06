@@ -3,18 +3,31 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
 package aula2;
+import javax.sound.midi.Soundbank;
+import javax.swing.plaf.synth.SynthTextAreaUI;
+import java.sql.SQLOutput;
+import java.util.Scanner;
 
-/**
- *
- * @author 1550302
- */
+
 public class Aula2 {
 
-    /**
-     * @param args the command line arguments
-     */
     public static void main(String[] args) {
-        // TODO code application logic here
+
+        double h, c1, c2, area;
+
+        Scanner input = new Scanner (System.in);
+        System.out.println("digite o valor do cateto 1:");
+        c1 = input.nextDouble();
+
+        System.out.println("digite o valor do cateto 2:");
+        c2 = input.nextDouble();
+
+        h = Math.sqrt(Math.pow(c1 , 2) + Math.pow(c2 , 2));
+
+        area = (c1*c2)/2;
+
+        System.out.println("Este é o valor da hipotenusa: " + h);
+        System.out.println("Este é o valor da area: " + area);
     }
     
 }
