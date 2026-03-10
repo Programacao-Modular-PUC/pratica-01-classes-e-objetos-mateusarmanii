@@ -1,17 +1,35 @@
-package aula2;
-
 import java.util.Scanner;
 
 public static void main(String[] args) {
 
     Scanner input = new Scanner(System.in); //DECLARANDO TECLADO;
 
-    System.out.println();
+    System.out.println("Digite o seu nome: ");
+    String nome = input.nextLine();
+
+    System.out.println("Digite o seu sobrenome: ");
+    String sobrenome = input.nextLine();
+
+    System.out.println("Digite a idade: ");
+    double idade = input.nextDouble();
+
+    System.out.println("Digite a altura: ");
+    double altura = input.nextDouble();
+
+    System.out.println("Digite o peso: ");
+    double peso = input.nextDouble();
+
+    Pessoa pUser = new Pessoa(nome, sobrenome, idade, altura, peso, 0);
+
+    pUser.CalcularIMC();
+
+    System.out.println("IMC: " + pUser.getImc());
+    System.out.printf("Seu STATUS: %s", pUser.informaObesidade());
 
 }
 
 
-public class Pessoa {
+public static class Pessoa {
 
     String nome, sobrenome;
     double altura, peso, imc = 0, idade;
@@ -31,6 +49,21 @@ public class Pessoa {
         this.imc = this.peso / Math.pow(this.altura, 2);
 
     } //MÉTODO PARA CALCULAR IMC;
+
+    public String informaObesidade() {
+
+        if (imc < 18.5) {
+            return "Abaixo do Peso";
+        } else if (imc < 25) {
+            return "Peso Normal";
+        } else if (imc < 30) {
+            return "Sobrepeso";
+        } else {
+            return "Obesidade";
+        }
+
+    }
+
 
     public String getNome() {
         return nome;
