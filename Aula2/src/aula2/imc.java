@@ -27,6 +27,7 @@ public class Pessoa {
 
 
     public void CalcularIMC() {
+
         this.imc = this.peso / Math.pow(this.altura, 2);
 
     } //MÉTODO PARA CALCULAR IMC;
@@ -43,15 +44,15 @@ public class Pessoa {
         return idade;
     }
 
-    public float getImc() {
+    public double getImc() {
         return imc;
     }
 
-    public float getAltura() {
+    public double getAltura() {
         return altura;
     }
 
-    public float getPeso() {
+    public double getPeso() {
         return peso;
     }
 
@@ -67,15 +68,15 @@ public class Pessoa {
         this.idade = idade;
     }
 
-    public void setImc(float imc) {
+    public void setImc(double imc) {
         this.imc = imc;
     }
 
-    public void setAltura(float altura) {
+    public void setAltura(double altura) {
         this.altura = altura;
     }
 
-    public void setPeso(float peso) {
+    public void setPeso(double peso) {
         this.peso = peso;
     }
 }
