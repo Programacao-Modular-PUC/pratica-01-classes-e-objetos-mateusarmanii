@@ -1,116 +1,204 @@
+
 import java.util.Scanner;
+import java.util.Calendar;
 
-public static void main(String[] args) {
+public class imc {
 
-    Scanner input = new Scanner(System.in); //DECLARANDO TECLADO;
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
 
-    System.out.println("Digite o seu nome: ");
-    String nome = input.nextLine();
+        Pessoa[] pessoas = new Pessoa[1];
+        int totalCadastrados = 0;
 
-    System.out.println("Digite o seu sobrenome: ");
-    String sobrenome = input.nextLine();
+        System.out.println("=== SISTEMA DE CADASTRO E IMC ===");
 
-    System.out.println("Digite a idade: ");
-    double idade = input.nextDouble();
+        for (int i = 0; i < 10; i++) {
+            System.out.println("\n--- Realizando Cadastro " + (i + 1) + " ---");
 
-    System.out.println("Digite a altura: ");
-    double altura = input.nextDouble();
+            System.out.print("Digite o nome: ");
+            String nome = input.nextLine();
 
-    System.out.println("Digite o peso: ");
-    double peso = input.nextDouble();
+            System.out.print("Digite o sobrenome: ");
+            String sobrenome = input.nextLine();
 
-    Pessoa pUser = new Pessoa(nome, sobrenome, idade, altura, peso, 0);
+            if (i > 0) {
+                String nomeCompletoAtual = nome + sobrenome;
+                String nomeCompletoAnterior = pessoas[i - 1].getNome() + pessoas[i - 1].getSobrenome();
 
-    pUser.CalcularIMC();
+                if (nomeCompletoAtual.equalsIgnoreCase(nomeCompletoAnterior)) {
+                    System.out.println("Nome repetido detectado! Encerrando a fase de cadastros...");
+                    break;
+                }
+            }
 
-    System.out.println("IMC: " + pUser.getImc());
-    System.out.printf("Seu STATUS: %s", pUser.informaObesidade());
+            System.out.print("Digite o dia de nascimento: ");
+            int dia = input.nextInt();
 
-}
+            System.out.print("Digite o mês de nascimento: ");
+            int mes = input.nextInt();
 
+            System.out.print("Digite o ano de nascimento: ");
+            int ano = input.nextInt();
 
-public static class Pessoa {
+            System.out.print("Digite a altura (ex: 1,75 ou 1.75 dependendo do seu sistema): ");
+            double altura = input.nextDouble();
 
-    String nome, sobrenome;
-    double altura, peso, imc = 0, idade;
+            System.out.print("Digite o peso (ex: 70,5 ou 70.5): ");
+            double peso = input.nextDouble();
 
-    public Pessoa(String nome, String sobrenome, double idade, double altura, double peso, double imc) {
-        this.nome = nome;
-        this.sobrenome = sobrenome;
-        this.idade = idade;
-        this.altura = altura;
-        this.peso = peso;
-        this.imc = imc;
-    }
+            input.nextLine(); //limpando buffer
 
+            Data dataNasc = new Data(dia, mes, ano);
+            pessoas[i] = new Pessoa(nome, sobrenome, dataNasc, altura, peso);
 
-    public void CalcularIMC() {
-
-        this.imc = this.peso / Math.pow(this.altura, 2);
-
-    } //MÉTODO PARA CALCULAR IMC;
-
-    public String informaObesidade() {
-
-        if (imc < 18.5) {
-            return "Abaixo do Peso";
-        } else if (imc < 25) {
-            return "Peso Normal";
-        } else if (imc < 30) {
-            return "Sobrepeso";
-        } else {
-            return "Obesidade";
+            pessoas[i].CalcularIMC();
+            totalCadastrados++;
         }
 
+        for (int i = 0; i < totalCadastrados; i++) {
+            System.out.println("\nCadastro " + (i + 1) + ":");
+            System.out.println("Nome completo: " + pessoas[i].getNome() + " " + pessoas[i].getSobrenome());
+
+            System.out.println("Nome de referência: " + pessoas[i].getSobrenome() + ", " + pessoas[i].getNome().toUpperCase());
+
+            System.out.println("Idade: " + pessoas[i].calculaIdade());
+            System.out.println("Peso: " + pessoas[i].getPeso());
+            System.out.println("Altura: " + pessoas[i].getAltura());
+            System.out.printf("IMC: %.2f\n", pessoas[i].getImc());
+            System.out.println("Classificação: " + pessoas[i].informaObesidade());
+        }
+
+        input.close();
     }
 
+    public static class Data {
 
-    public String getNome() {
-        return nome;
+        private int dia, mes, ano;
+
+        public Data(int dia, int mes, int ano) {
+            this.dia = dia;
+            this.mes = mes;
+            this.ano = ano;
+        }
+
+        public int getDia() {
+            return dia;
+        }
+
+        public void setDia(int dia) {
+            this.dia = dia;
+        }
+
+        public int getMes() {
+            return mes;
+        }
+
+        public void setMes(int mes) {
+            this.mes = mes;
+        }
+
+        public int getAno() {
+            return ano;
+        }
+
+        public void setAno(int ano) {
+            this.ano = ano;
+        }
     }
 
-    public String getSobrenome() {
-        return sobrenome;
-    }
+    public static class Pessoa {
 
-    public double getIdade() {
-        return idade;
-    }
+        private String nome, sobrenome;
+        private double altura, peso, imc;
+        private Data dataNascimento;
 
-    public double getImc() {
-        return imc;
-    }
+        public Pessoa(String nome, String sobrenome, Data dataNascimento, double altura, double peso) {
+            this.nome = nome;
+            this.sobrenome = sobrenome;
+            this.dataNascimento = dataNascimento;
+            this.altura = altura;
+            this.peso = peso;
+            this.imc = 0;
+        }
 
-    public double getAltura() {
-        return altura;
-    }
+        public int calculaIdade() {
+            Calendar hoje = Calendar.getInstance();
+            int anoAtual = hoje.get(Calendar.YEAR);
+            int mesAtual = hoje.get(Calendar.MONTH) + 1;
+            int diaAtual = hoje.get(Calendar.DAY_OF_MONTH);
 
-    public double getPeso() {
-        return peso;
-    }
+            int idadeCalculada = anoAtual - this.dataNascimento.getAno();
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+            if (mesAtual < this.dataNascimento.getMes()
+                    || (mesAtual == this.dataNascimento.getMes() && diaAtual < this.dataNascimento.getDia())) {
+                idadeCalculada--;
+            }
 
-    public void setSobrenome(String sobrenome) {
-        this.sobrenome = sobrenome;
-    }
+            return idadeCalculada;
+        }
 
-    public void setIdade(double idade) {
-        this.idade = idade;
-    }
+        public void CalcularIMC() {
+            this.imc = this.peso / Math.pow(this.altura, 2);
+        }
 
-    public void setImc(double imc) {
-        this.imc = imc;
-    }
+        public String informaObesidade() {
+            if (imc < 18.5) {
+                return "Abaixo do Peso";
+            } else if (imc < 25) {
+                return "Peso Normal";
+            } else if (imc < 30) {
+                return "Sobrepeso";
+            } else {
+                return "Obesidade";
+            }
+        }
 
-    public void setAltura(double altura) {
-        this.altura = altura;
-    }
+        public String getNome() {
+            return nome;
+        }
 
-    public void setPeso(double peso) {
-        this.peso = peso;
+        public void setNome(String nome) {
+            this.nome = nome;
+        }
+
+        public String getSobrenome() {
+            return sobrenome;
+        }
+
+        public void setSobrenome(String sobrenome) {
+            this.sobrenome = sobrenome;
+        }
+
+        public double getAltura() {
+            return altura;
+        }
+
+        public void setAltura(double altura) {
+            this.altura = altura;
+        }
+
+        public double getPeso() {
+            return peso;
+        }
+
+        public void setPeso(double peso) {
+            this.peso = peso;
+        }
+
+        public double getImc() {
+            return imc;
+        }
+
+        public void setImc(double imc) {
+            this.imc = imc;
+        }
+
+        public Data getDataNascimento() {
+            return dataNascimento;
+        }
+
+        public void setDataNascimento(Data dataNascimento) {
+            this.dataNascimento = dataNascimento;
+        }
     }
 }
-
