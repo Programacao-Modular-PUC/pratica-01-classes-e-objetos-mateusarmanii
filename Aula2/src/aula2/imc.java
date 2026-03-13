@@ -10,15 +10,15 @@ public class imc {
         Pessoa[] pessoas = new Pessoa[1];
         int totalCadastrados = 0;
 
-        System.out.println("=== SISTEMA DE CADASTRO E IMC ===");
+        System.out.println("SISTEMA DE CADASTRO E IMC");
 
         for (int i = 0; i < 10; i++) {
-            System.out.println("\n--- Realizando Cadastro " + (i + 1) + " ---");
+            System.out.println("Realizando Cadastro " + (i + 1) + " ---");
 
-            System.out.print("Digite o nome: ");
+            System.out.print("Nome: ");
             String nome = input.nextLine();
 
-            System.out.print("Digite o sobrenome: ");
+            System.out.print("Sobrenome: ");
             String sobrenome = input.nextLine();
 
             if (i > 0) {
@@ -26,24 +26,24 @@ public class imc {
                 String nomeCompletoAnterior = pessoas[i - 1].getNome() + pessoas[i - 1].getSobrenome();
 
                 if (nomeCompletoAtual.equalsIgnoreCase(nomeCompletoAnterior)) {
-                    System.out.println("Nome repetido detectado! Encerrando a fase de cadastros...");
+                    System.out.println("Nome igual ao anterior");
                     break;
                 }
             }
 
-            System.out.print("Digite o dia de nascimento: ");
+            System.out.print("Dia de nascimento: ");
             int dia = input.nextInt();
 
-            System.out.print("Digite o mês de nascimento: ");
+            System.out.print("Mês de nascimento: ");
             int mes = input.nextInt();
 
-            System.out.print("Digite o ano de nascimento: ");
+            System.out.print("ano de nascimento: ");
             int ano = input.nextInt();
 
-            System.out.print("Digite a altura (ex: 1,75 ou 1.75 dependendo do seu sistema): ");
+            System.out.print("DAltura: ");
             double altura = input.nextDouble();
 
-            System.out.print("Digite o peso (ex: 70,5 ou 70.5): ");
+            System.out.print("Peso: ");
             double peso = input.nextDouble();
 
             input.nextLine(); //limpando buffer
