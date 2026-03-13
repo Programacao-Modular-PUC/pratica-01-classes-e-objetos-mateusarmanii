@@ -1,8 +1,10 @@
+package aula2;
+
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
  */
-package aula2;
+
 import javax.sound.midi.Soundbank;
 import javax.swing.plaf.synth.SynthTextAreaUI;
 import java.sql.SQLOutput;
